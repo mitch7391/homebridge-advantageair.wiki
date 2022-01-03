@@ -19,10 +19,12 @@ We will start start out with the very basics of a Homebridge `config.json`.
     },
     "accessories": [
         {
+        ...
         }
     ],
     "platforms": [
         {
+        ...
         }
     ]
 }
@@ -39,6 +41,7 @@ You may or may not already have other accessories or platforms defined already. 
     },
     "accessories": [
         {
+        ...
         }
     ],
     "platforms": [
@@ -63,6 +66,7 @@ You may or may not already have other accessories or platforms defined already. 
             ],
             "accessories": [
                 {
+                ...
                 }
             ]
         }
@@ -89,7 +93,41 @@ Now that we have defined the platform directives, we are ready to start adding a
 
 
 ## Zone Control
+There are two types of zone control available for homebridge-cmd4-AdvantageAir and it depends on if you have temperature sensors in your Advantage Air system or not; you may have a combination of zones with and zones without. For zones that have temperature sensors; you will want to configure `Switch` accessories. For zones that do not have temperature sensors; you will want to configure `Lightbulb` accessories.
+
 ### Switches
+Zones that have temperature sensors are automatically controlled via your Advantage Air system. You will not need to designate a % open for the zone as the controller will do that itself to achieve the temperature you set for the zone. For this reason, you only need to open and close the zone; and therefore will only need to configure a `Switch` accessory. Do this for each zone that has a temperature sensor; I have six sensors, so I have repeated this accessory six times (with a different room name) in my config. The only difference in each instance is the use of `z01`, `z02`, etc. in the `"state_cmd_suffix"`.
+
+```json
+                {
+                    "type": "Switch",
+                    "displayName": "Living",
+                    "on": "FALSE",
+                    "name": "Living",
+                    "manufacturer": "Advantage Air Australia",
+                    "model": "e-zone",
+                    "serialNumber": "Fujitsu e-zone2",
+                    "queue": "A",
+                    "polling": true,
+                    "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
+                    "state_cmd_suffix": "z01 ${IP}"
+                },
+```
+Here is a short description of each of the `Switch` accessory's directives:
+* `"type"`: The type of accessory we are defining. **Must always be set to "Switch".**
+* `"displayName"`: The display name of accessory we are defining. **Cannot be the exact same as any other accessory.**
+* `"on"`: This defines the `on` characteristic. **Must always be set to `"FALSE"`.**
+* `"name"`: The name of accessory we are defining; should be set the same as `displayName`.
+* `"manufacturer"`: This can be what ever you want it to be!
+* `"model"`: This can be what ever you want it to be!
+* `"serialNumber"`: This can be what ever you want it to be!
+* `"queue"`: This defines the queue the accessory is a part of. **Must always be set to what you defined in the platform directives.**
+* `"polling"`: This will set the accessory to poll for feedback. **Must always be set to `true`.**
+* `"state_cmd"`: The Advantage Air Shell Check Tool will define this for you. Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme).
+* `"state_cmd_suffix"`: 
+   * `z01`: This one parameter defines and differentiates each zone from the next. 
+   * `${IP}`: **Must always contain the IP address constant.**
+
 ### Lightbulbs
 
 ## Temperature Sensors
