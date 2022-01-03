@@ -379,3 +379,71 @@ Here is a short description of each of the `Thermostat` accessory's directives:
 
 
 ## Advanced Options
+In **homebridge-cmd4-AdvantageAir** v3.1.0 and up, there is now the option to configure a `linkedType`; which allows two accessories to be connected to each other that usually are not. Here we will provide two different examples of how to achieve this through your `config.json` that only require slight modifications. **Note:** after adding a `linkedType`, you may need to delete the original accessory's individual cache through the Homebridge UI Settings before it will work.
+
+### Thermostat with Fan Speed
+This will create a 'Fan Speed' `Fan` accessory coupled with the existing `Thermostat` accessory; with the purpose to allow you to set `low`, `medium`, `high`, `auto`/`ezfan` whilst running in `cool` or `heat` mode. Where 1-33% in HomeKit will set the Advantage Air system to `low`, 34-66% will set to `medium`, 67-99% will set to high and 100% will set to `auto` or `ezfan`. Like the standard `Thermostat` above, there is a slight difference in the parameters set in the `"state_cmd_suffix"` for temperature sensor users and non-temperature sensor users; please apply the same rules here.
+
+```json
+                {
+                    "type": "Thermostat",
+                    "displayName": "Aircon",
+                    "currentHeatingCoolingState": "OFF",
+                    "targetHeatingCoolingState": "OFF",
+                    "currentTemperature": 24,
+                    "targetTemperature": 24,
+                    "temperatureDisplayUnits": "CELSIUS",
+                    "name": "Aircon",
+                    "manufacturer": "Advantage Air Australia",
+                    "model": "e-zone",
+                    "serialNumber": "Fujitsu e-zone2",
+                    "queue": "A",
+                    "polling": [
+                        {
+                            "characteristic": "currentHeatingCoolingState"
+                        },
+                        {
+                            "characteristic": "targetHeatingCoolingState"
+                        },
+                        {
+                            "characteristic": "currentTemperature"
+                        },
+                        {
+                            "characteristic": "targetTemperature"
+                        }
+                    ],
+                    "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
+                    "state_cmd_suffix": "z01 ${IP}",
+                    "linkedTypes": [
+                        {
+                            "type": "Fan",
+                            "displayName": "Fan Speed",
+                            "on": "FALSE",
+                            "rotationSpeed": 100,
+                            "name": "Fan Speed",
+                            "manufacturer": "Advantage Air Australia",
+                            "model": "e-zone",
+                            "serialNumber": "Fujitsu e-zone2",
+                            "queue": "A",
+                            "polling": [
+                                {
+                                    "characteristic": "on"
+                                },
+                                {
+                                    "characteristic": "rotationSpeed"
+                                }
+                            ],
+                            "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
+                            "state_cmd_suffix": "${IP} fanSpeed"
+                        }
+                    ]
+                }
+```
+Here is a short description of each of the new `Thermostat` accessory's directives not discussed above:
+* `"linkedTypes"`: Allows other homebridge-cmd4 accessories to be linked to the current accessory.
+   * `"state_cmd_suffix"`: The `state_cmd_suffix` for this particular `linkedType` requires the parameter `fanSpeed` or it will not work correctly.
+
+### Fan Mode Switch with Fan Speed
+```json
+
+```
