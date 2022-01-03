@@ -114,10 +114,10 @@ Zones that have temperature sensors are automatically controlled via your Advant
                 },
 ```
 Here is a short description of each of the `Switch` accessory's directives:
-* `"type"`: The type of accessory we are defining. **Must always be set to "Switch".**
+* `"type"`: The type of accessory we are defining. **Must always be set to `"Switch"`.**
 * `"displayName"`: The display name of accessory we are defining. **Cannot be the exact same as any other accessory.**
-* `"on"`: This defines the `on` characteristic. **Must always be set to `"FALSE"`.**
-* `"name"`: The name of accessory we are defining; should be set the same as `displayName`.
+* `"on"`: This defines the `"on"` characteristic. **Must always be set to `"FALSE"`.**
+* `"name"`: The name of accessory we are defining; should be set the same as `"displayName"`.
 * `"manufacturer"`: This can be what ever you want it to be!
 * `"model"`: This can be what ever you want it to be!
 * `"serialNumber"`: This can be what ever you want it to be!
@@ -154,22 +154,24 @@ Zones that do not have temperature sensors have to be manually controlled. You w
                     "state_cmd_suffix": "z01 ${IP}"
                 },
 ```
-Here is a short description of each of the `Switch` accessory's directives:
-* `"type"`: The type of accessory we are defining. **Must always be set to "Lightbulb".**
+Here is a short description of each of the `Lightbulb` accessory's directives:
+* `"type"`: The type of accessory we are defining. **Must always be set to `"Lightbulb"`.**
 * `"displayName"`: The display name of accessory we are defining. **Cannot be the exact same as any other accessory.**
-* `"on"`: This defines the `on` characteristic. **Must always be set to `"FALSE"`.**
-* `"name"`: The name of accessory we are defining; should be set the same as `displayName`.
+* `"on"`: This defines the `"on"` characteristic. **Must always be set to `"FALSE"`.**
+* `"brightness"`: This defines the `"brightness"` characteristic. **Must always be set to `50`.**
+* `"name"`: The name of accessory we are defining; should be set the same as `"displayName"`.
 * `"manufacturer"`: This can be what ever you want it to be!
 * `"model"`: This can be what ever you want it to be!
 * `"serialNumber"`: This can be what ever you want it to be!
 * `"queue"`: This defines the queue the accessory is a part of. **Must always be set to what you defined in the platform directives.**
 * `"polling"`:
-   * `"on"`: This defines polling for the `on` characteristic. **Must always be included.**  
-   * `"brightness"`: This defines polling for the `brightness` characteristic. **Must always be included.**
+   * `"on"`: This defines polling for the `"on"` characteristic. **Must always be included.**  
+   * `"brightness"`: This defines polling for the `"brightness"` characteristic. **Must always be included.**
 * `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Shell Check Tool will define this for you. Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme).
 * `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
    * `z01`: This one parameter defines and differentiates each zone from the next. `z01`, `z02`, etc. 
    * `${IP}`: **Must always contain the IP address constant.**
+
 
 ## Temperature Sensors
 As previously mentioned, your Advantage Air system may come with Temperature sensors for some or all of your zones. You will be able to view the current temperature or view if the battery low status is active for each zone that has a sensor. For zones that have temperature sensors; you will want to configure `TemperatureSensor` accessories. Do this for each zone that has a temperature sensor; I have six sensors, so I have repeated this accessory six times (with a different room name) in my config. The only difference in each instance is the use of `"tempSensor1"`, `"tempSensor2"`, etc. in the `"subType"` and the use of `z01`, `z02`, etc. in the `"state_cmd_suffix"`.
@@ -198,26 +200,87 @@ As previously mentioned, your Advantage Air system may come with Temperature sen
                     "state_cmd_suffix": "z01 ${IP}"
                 },
 ```
-Here is a short description of each of the `Switch` accessory's directives:
-* `"type"`: The type of accessory we are defining. **Must always be set to "Lightbulb".**
+Here is a short description of each of the `TemperatureSensor` accessory's directives:
+* `"type"`: The type of accessory we are defining. **Must always be set to `"TemperatureSensor"`.**
 * `"subType"`: Used to distinguish between accessories that have same Type and Name. `"tempSensor1"`, `"tempSensor2"`, etc.
 * `"displayName"`: The display name of accessory we are defining. **Cannot be the exact same as any other accessory.**
-* `"currentTemperature"`: This defines the `currentTemperature` characteristic. **Must always be set to `25`.**
-* `"statusLowBattery"`: This defines the `statusLowBattery` characteristic. **Must always be set to `"BATTERY_LEVEL_LOW"`.**
-* `"name"`: The name of accessory we are defining; should be set the same as `displayName`.
+* `"currentTemperature"`: This defines the `"currentTemperature"` characteristic. **Must always be set to `25`.**
+* `"statusLowBattery"`: This defines the `"statusLowBattery:` characteristic. **Must always be set to `"BATTERY_LEVEL_LOW"`.**
+* `"name"`: The name of accessory we are defining; should be set the same as `"displayName"`.
 * `"manufacturer"`: This can be what ever you want it to be!
 * `"model"`: This can be what ever you want it to be!
 * `"serialNumber"`: This can be what ever you want it to be!
 * `"queue"`: This defines the queue the accessory is a part of. **Must always be set to what you defined in the platform directives.**
 * `"polling"`:
-   * `"currentTemperature"`: This defines polling for the `currentTemperature` characteristic. **Must always be included.**  
-   * `"statusLowBattery"`: This defines polling for the `statusLowBattery` characteristic. **Must always be included.**
+   * `"currentTemperature"`: This defines polling for the `"currentTemperature"` characteristic. **Must always be included.**  
+   * `"statusLowBattery"`: This defines polling for the `"statusLowBattery"` characteristic. **Must always be included.**
 * `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Shell Check Tool will define this for you. Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme).
 * `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
    * `z01`: This one parameter defines and differentiates each zone from the next. `z01`, `z02`, etc. 
    * `${IP}`: **Must always contain the IP address constant.**
 
+
 ## Fan
+Every Advantage Air system should have a fan or vent mode. In previous versions of **homebridge-cmd4-AdvantageAir** this was represented in HomeKit as a simple `Fan` accessory that could only turn the mode on or off. In **homebridge-cmd4-AdvantageAir** v3.1.0 and up, the fan or vent mode is now represented as a full `Fan` accessory with speed options; that will allow you to set the `low`, `medium`, `high` or `auto`/`ezfan` options available in your Advantage Air app. Where 1-33% in HomeKit will set the Advantage Air system to `low`, 34-66% will set to `medium`, 67-99% will set to high and 100% will set to `auto` or `ezfan`. The **homebridge-cmd4-AdvantageAir** script is set out in such a way that if you wanted to use the old version of the fan without speed options, then you can with the following config.
+
+```json
+                {
+                    "type": "Fan",
+                    "displayName": "Fan",
+                    "on": "FALSE",
+                    "name": "Fan",
+                    "manufacturer": "Advantage Air Australia",
+                    "model": "e-zone",
+                    "serialNumber": "Fujitsu e-zone2",
+                    "queue": "A",
+                    "polling": true,
+                    "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
+                    "state_cmd_suffix": "${IP}"
+                },
+```
+
+If you would prefer to use the new version of the `Fan` with speed options, then you would use the following config.
+
+```json
+                {
+                    "type": "Fan",
+                    "displayName": "Fan",
+                    "on": "FALSE",
+                    "rotationSpeed": 100,
+                    "name": "Fan",
+                    "manufacturer": "Advantage Air Australia",
+                    "model": "e-zone",
+                    "serialNumber": "Fujitsu e-zone2",
+                    "queue": "A",
+                    "polling": [
+                        {
+                            "characteristic": "on"
+                        },
+                        {
+                            "characteristic": "rotationSpeed"
+                        }
+                    ],
+                    "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
+                    "state_cmd_suffix": "${IP}"
+                },
+```
+Here is a short description of each of the `Fan` accessory's directives:
+* `"type"`: The type of accessory we are defining. **Must always be set to `"Fan"`.**
+* `"displayName"`: The display name of accessory we are defining. **Cannot be the exact same as any other accessory.**
+* `"on"`: This defines the `"on"` characteristic. **Must always be set to `"FALSE"`.**
+* `"rotationSpeed"`: This defines the `"rotationSpeed"` characteristic. **Must always be set to `100`.**
+* `"name"`: The name of accessory we are defining; should be set the same as `"displayName"`.
+* `"manufacturer"`: This can be what ever you want it to be!
+* `"model"`: This can be what ever you want it to be!
+* `"serialNumber"`: This can be what ever you want it to be!
+* `"queue"`: This defines the queue the accessory is a part of. **Must always be set to what you defined in the platform directives.**
+* `"polling"`:
+   * `"on"`: This defines polling for the `"on"` characteristic. **Must always be included.**  
+   * `"rotationSpeed"`: This defines polling for the `"rotationSpeed"` characteristic. **Must always be included.**
+* `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Shell Check Tool will define this for you. Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme).
+* `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
+   * `${IP}`: **Must always contain the IP address constant.**
+
 
 ## Thermostat
 
