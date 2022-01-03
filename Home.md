@@ -283,5 +283,99 @@ Here is a short description of each of the `Fan` accessory's directives:
 
 
 ## Thermostat
+Every Advantage Air system will have a Cool mode and a Heat mode; these are the two modes we make use of and are coupled together in HomeKit and represented as the `Thermostat` accessory. It should be noted that HomeKit does not make use of Advantage Air's Dry mode and the HomeKit `Thermostat`'s Auto mode will not be made use of. The `Thermostat` will also give you the ability to set the temperature you want your house to be (even if you do not own temperature sensors) and it will set the same temperature to all zones as well. There is a slight difference in the parameters set in the `"state_cmd_suffix"` for temperature sensor users and non-temperature sensor users.
+
+If you have temperature sensors, you will want to configure your `Thermostat` with the following config.
+
+```json
+                {
+                    "type": "Thermostat",
+                    "displayName": "Aircon",
+                    "currentHeatingCoolingState": "OFF",
+                    "targetHeatingCoolingState": "OFF",
+                    "currentTemperature": 25,
+                    "targetTemperature": 25,
+                    "temperatureDisplayUnits": "CELSIUS",
+                    "name": "Aircon",
+                    "manufacturer": "Advantage Air Australia",
+                    "model": "e-zone",
+                    "serialNumber": "Fujitsu e-zone2",
+                    "queue": "A",
+                    "polling": [
+                        {
+                            "characteristic": "currentHeatingCoolingState"
+                        },
+                        {
+                            "characteristic": "targetHeatingCoolingState"
+                        },
+                        {
+                            "characteristic": "currentTemperature"
+                        },
+                        {
+                            "characteristic": "targetTemperature"
+                        }
+                    ],
+                    "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
+                    "state_cmd_suffix": "z01 ${IP}"
+                }                
+
+```
+If you do not have temperature sensors, you will want to configure your `Thermostat` with the following config.
+
+```json
+                {
+                    "type": "Thermostat",
+                    "displayName": "Aircon",
+                    "currentHeatingCoolingState": "OFF",
+                    "targetHeatingCoolingState": "OFF",
+                    "currentTemperature": 25,
+                    "targetTemperature": 25,
+                    "temperatureDisplayUnits": "CELSIUS",
+                    "name": "Aircon",
+                    "manufacturer": "Advantage Air Australia",
+                    "model": "e-zone",
+                    "serialNumber": "Fujitsu e-zone2",
+                    "queue": "A",
+                    "polling": [
+                        {
+                            "characteristic": "currentHeatingCoolingState"
+                        },
+                        {
+                            "characteristic": "targetHeatingCoolingState"
+                        },
+                        {
+                            "characteristic": "currentTemperature"
+                        },
+                        {
+                            "characteristic": "targetTemperature"
+                        }
+                    ],
+                    "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
+                    "state_cmd_suffix": "${IP} noSensors"
+                }                
+```
+Here is a short description of each of the `Thermostat` accessory's directives:
+* `"type"`: The type of accessory we are defining. **Must always be set to `"Thermostat"`.**
+* `"displayName"`: The display name of accessory we are defining. **Cannot be the exact same as any other accessory.**
+* `"currentHeatingCoolingState"`: This defines the `"currentHeatingCoolingState"` characteristic. **Must always be set to `"OFF"`.**
+* `"targetHeatingCoolingState"`: This defines the `"targetHeatingCoolingState"` characteristic. **Must always be set to `"OFF`.**
+* `"currentTemperature"`: This defines the `"currentTemperature"` characteristic. **Must always be set to `25`.**
+* `"targetTemperature"`: This defines the `"targetTemperature"` characteristic. **Must always be set to `25`.**
+* `"name"`: The name of accessory we are defining; should be set the same as `"displayName"`.
+* `"manufacturer"`: This can be what ever you want it to be!
+* `"model"`: This can be what ever you want it to be!
+* `"serialNumber"`: This can be what ever you want it to be!
+* `"queue"`: This defines the queue the accessory is a part of. **Must always be set to what you defined in the platform directives.**
+* `"polling"`:
+   * `"currentHeatingCoolingState"`: This defines polling for the `"currentHeatingCoolingState"` characteristic. **Must always be included.**  
+   * `"targetHeatingCoolingState"`: This defines polling for the `"targetHeatingCoolingState"` characteristic. **Must always be included.**
+   * `"currentTemperature"`: This defines polling for the `"currentTemperature"` characteristic. **Must always be included.**  
+   * `"targetTemperature"`: This defines polling for the `"targetTemperature"` characteristic. **Must always be included.**
+* `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Shell Check Tool will define this for you. Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme).
+* `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
+   * `${IP}`: **Must always contain the IP address constant.**
+   * `z01`: This one parameter defines your 'constant' or 'always open' zone. `z01`, `z02`, etc. **Only for temperature sensor users!**
+   * `noSensors`: This one parameter defines that you do not have temperature sensors. **Only for non-temperature sensor users!**
+
 
 ## Advanced Options
