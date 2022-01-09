@@ -118,7 +118,7 @@ Here is a short description of each of the `Switch` accessory's directives:
 * `"displayName"`: The display name of accessory we are defining. **Cannot be the exact same as any other accessory.**
 * `"on"`: This defines the `"on"` characteristic. **Must always be set to `"FALSE"`.**
 * `"name"`: The name of accessory we are defining; should be set the same as `"displayName"`.
-* `"manufacturer"`: This can be what ever you want it to be!
+* `"manufacturer"`: **Must always be set to `"Advantage Air Australia"`.**
 * `"model"`: This can be what ever you want it to be!
 * `"serialNumber"`: This can be what ever you want it to be!
 * `"queue"`: This defines the queue the accessory is a part of. **Must always be set to what you defined in the platform directives.**
@@ -160,7 +160,7 @@ Here is a short description of each of the `Lightbulb` accessory's directives:
 * `"on"`: This defines the `"on"` characteristic. **Must always be set to `"FALSE"`.**
 * `"brightness"`: This defines the `"brightness"` characteristic. **Must always be set to `50`.**
 * `"name"`: The name of accessory we are defining; should be set the same as `"displayName"`.
-* `"manufacturer"`: This can be what ever you want it to be!
+* `"manufacturer"`: **Must always be set to `"Advantage Air Australia"`.**
 * `"model"`: This can be what ever you want it to be!
 * `"serialNumber"`: This can be what ever you want it to be!
 * `"queue"`: This defines the queue the accessory is a part of. **Must always be set to what you defined in the platform directives.**
@@ -207,7 +207,7 @@ Here is a short description of each of the `TemperatureSensor` accessory's direc
 * `"currentTemperature"`: This defines the `"currentTemperature"` characteristic. **Must always be set to `25`.**
 * `"statusLowBattery"`: This defines the `"statusLowBattery:` characteristic. **Must always be set to `"BATTERY_LEVEL_LOW"`.**
 * `"name"`: The name of accessory we are defining; should be set the same as `"displayName"`.
-* `"manufacturer"`: This can be what ever you want it to be!
+* `"manufacturer"`: **Must always be set to `"Advantage Air Australia"`.**
 * `"model"`: This can be what ever you want it to be!
 * `"serialNumber"`: This can be what ever you want it to be!
 * `"queue"`: This defines the queue the accessory is a part of. **Must always be set to what you defined in the platform directives.**
@@ -270,7 +270,7 @@ Here is a short description of each of the `Fan` accessory's directives:
 * `"on"`: This defines the `"on"` characteristic. **Must always be set to `"FALSE"`.**
 * `"rotationSpeed"`: This defines the `"rotationSpeed"` characteristic. **Must always be set to `100`.**
 * `"name"`: The name of accessory we are defining; should be set the same as `"displayName"`.
-* `"manufacturer"`: This can be what ever you want it to be!
+* `"manufacturer"`: **Must always be set to `"Advantage Air Australia"`.**
 * `"model"`: This can be what ever you want it to be!
 * `"serialNumber"`: This can be what ever you want it to be!
 * `"queue"`: This defines the queue the accessory is a part of. **Must always be set to what you defined in the platform directives.**
@@ -362,7 +362,7 @@ Here is a short description of each of the `Thermostat` accessory's directives:
 * `"currentTemperature"`: This defines the `"currentTemperature"` characteristic. **Must always be set to `25`.**
 * `"targetTemperature"`: This defines the `"targetTemperature"` characteristic. **Must always be set to `25`.**
 * `"name"`: The name of accessory we are defining; should be set the same as `"displayName"`.
-* `"manufacturer"`: This can be what ever you want it to be!
+* `"manufacturer"`: **Must always be set to `"Advantage Air Australia"`.**
 * `"model"`: This can be what ever you want it to be!
 * `"serialNumber"`: This can be what ever you want it to be!
 * `"queue"`: This defines the queue the accessory is a part of. **Must always be set to what you defined in the platform directives.**
@@ -418,7 +418,7 @@ This will create a 'Fan Speed' `Fan` accessory coupled with the existing `Thermo
                         {
                             "type": "Fan",
                             "displayName": "Fan Speed",
-                            "on": "FALSE",
+                            "on": "TRUE",
                             "rotationSpeed": 100,
                             "name": "Fan Speed",
                             "manufacturer": "Advantage Air Australia",
@@ -426,9 +426,6 @@ This will create a 'Fan Speed' `Fan` accessory coupled with the existing `Thermo
                             "serialNumber": "Fujitsu e-zone2",
                             "queue": "A",
                             "polling": [
-                                {
-                                    "characteristic": "on"
-                                },
                                 {
                                     "characteristic": "rotationSpeed"
                                 }
@@ -441,4 +438,5 @@ This will create a 'Fan Speed' `Fan` accessory coupled with the existing `Thermo
 ```
 Here is a short description of each of the new `Thermostat` accessory's directives not discussed above:
 * `"linkedTypes"`: Allows other homebridge-cmd4 accessories to be linked to the current accessory.
+   * `"on"`: Unlike the other Fan accessory, this **must always be set to `"TRUE"`.** `"on"` is also removed from `"polling"` for this Fan.
    * `"state_cmd_suffix"`: The `state_cmd_suffix` for this particular `linkedType` requires the parameter `fanSpeed` or it will not work correctly.
