@@ -119,7 +119,7 @@ Here is a short description of each of the `Switch` accessory's directives:
 * `"serialNumber"`: This can be what ever you want it to be!
 * `"queue"`: This defines the queue the accessory is a part of. **Must always be set to what you defined in the platform directives.**
 * `"polling"`: This will set the accessory to poll for feedback. **Must always be set to `true`.**
-* `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Shell Check Tool will define this for you. Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme).
+* `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Shell Check Tool will define this for you (Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme)).
 * `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
    * `z01`: This one parameter defines and differentiates each zone from the next. `z01`, `z02`, etc. 
    * `${IP}`: **Must always contain the IP address constant.**
@@ -163,7 +163,7 @@ Here is a short description of each of the `Lightbulb` accessory's directives:
 * `"polling"`:
    * `"on"`: This defines polling for the `"on"` characteristic. **Must always be included.**  
    * `"brightness"`: This defines polling for the `"brightness"` characteristic. **Must always be included.**
-* `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Shell Check Tool will define this for you. Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme).
+* `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Shell Check Tool will define this for you (Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme)).
 * `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
    * `z01`: This one parameter defines and differentiates each zone from the next. `z01`, `z02`, etc. 
    * `${IP}`: **Must always contain the IP address constant.**
@@ -210,7 +210,7 @@ Here is a short description of each of the `TemperatureSensor` accessory's direc
 * `"polling"`:
    * `"currentTemperature"`: This defines polling for the `"currentTemperature"` characteristic. **Must always be included.**  
    * `"statusLowBattery"`: This defines polling for the `"statusLowBattery"` characteristic. **Must always be included.**
-* `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Shell Check Tool will define this for you. Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme).
+* `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Shell Check Tool will define this for you (Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme)).
 * `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
    * `z01`: This one parameter defines and differentiates each zone from the next. `z01`, `z02`, etc. 
    * `${IP}`: **Must always contain the IP address constant.**
@@ -273,7 +273,7 @@ Here is a short description of each of the `Fan` accessory's directives:
 * `"polling"`:
    * `"on"`: This defines polling for the `"on"` characteristic. **Must always be included.**  
    * `"rotationSpeed"`: This defines polling for the `"rotationSpeed"` characteristic. **Must always be included.**
-* `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Shell Check Tool will define this for you. Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme).
+* `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Shell Check Tool will define this for you (Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme)).
 * `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
    * `${IP}`: **Must always contain the IP address constant.**
 
@@ -367,7 +367,7 @@ Here is a short description of each of the `Thermostat` accessory's directives:
    * `"targetHeatingCoolingState"`: This defines polling for the `"targetHeatingCoolingState"` characteristic. **Must always be included.**
    * `"currentTemperature"`: This defines polling for the `"currentTemperature"` characteristic. **Must always be included.**  
    * `"targetTemperature"`: This defines polling for the `"targetTemperature"` characteristic. **Must always be included.**
-* `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Shell Check Tool will define this for you. Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme).
+* `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Shell Check Tool will define this for you (Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme)).
 * `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
    * `${IP}`: **Must always contain the IP address constant.**
    * `z01`: This one parameter defines your 'constant' or 'always open' zone. `z01`, `z02`, etc. **Only for temperature sensor users!**
