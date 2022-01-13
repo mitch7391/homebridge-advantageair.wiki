@@ -423,6 +423,9 @@ This will create a 'Fan Speed' `Fan` accessory coupled with the existing `Thermo
                             "queue": "A",
                             "polling": [
                                 {
+                                    "characteristic": "on"
+                                },
+                                {
                                     "characteristic": "rotationSpeed"
                                 }
                             ],
