@@ -437,5 +437,5 @@ This will create a 'Fan Speed' `Fan` accessory coupled with the existing `Thermo
 ```
 Here is a short description of each of the new `Thermostat` accessory's directives not discussed above:
 * `"linkedTypes"`: Allows other homebridge-cmd4 accessories to be linked to the current accessory.
-   * `"on"`: Unlike the other Fan accessory, this **must always be set to `"TRUE"`.** `"on"` is also removed from `"polling"` for this Fan.
+   * `"on"`: Unlike the other Fan accessory, this **must always be set to `"TRUE"`.
    * `"state_cmd_suffix"`: The `state_cmd_suffix` for this particular `linkedType` requires the parameter `fanSpeed` or it will not work correctly.
