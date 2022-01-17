@@ -6,7 +6,6 @@
 # About
 You may or may not be aware but **homebridge-cmd4-AdvantageAir** is not its own independent plugin and requires [homebridge-cmd4](https://github.com/ztalbot2000/homebridge-cmd4) to operate. This 'pseudo-plugin' only provides you with the bash script and a delivery method for me to keep your script up to date with the latest features.
 
-
 Due to the current limitations in HomeKit, multi-zoned ducted air conditioners are not represented as a single accessory. Our work around here is two create multiple accessories:
 * A Thermostat with modes <B>OFF/HEAT/COOL</B> using the Advantage Air 'constant' zone (usually zone 1 in a one 'constant zone' setup) as the measured temperature for feedback. A linked Fan Speed accessory has been added to allow you to control the speed of your Advantage Air system in Thermostat mode.
    * <B><I>NOTE:</B></I> <B>AUTO</B> mode in HomeKit is not used in Advantage Air controllers, so it will set the controller to <B>OFF</B>. Setting <B>DRY</B> mode from the controller will then represent in HomeKit as <B>OFF</B>. 
@@ -22,3 +21,8 @@ Due to the current limitations in HomeKit, multi-zoned ducted air conditioners a
 What we have discovered from over 8 months of improving performance and reducing Homebridge/cmd4 log warnings: 
 
 <I>"The air conditioner controller returns successfully incomplete system data when it is in use by the operator and also incomplete system data if any 'Set' operation is in progress. The scripts that send/receive data from the air conditioner controller must not only retry on failures, but also check the validity of the data as the incomplete system data returned presents a successful return code. Even with these features built into the scripts, Cmd4 has implemented a queuing system such that any polling or queries from HomeKit would only send a setValue when no other operation was in progress. This feature in Cmd4 is the WoRM (Write once Read many) queue. While Cmd4 can then manage all traffic to the air conditioner controller, it cannot know if someone is actually interacting with the control tablet. When interacting with the control tablet and Cmd4 is trying to send/receive data simultaneously, errors are unavoidable.  Cmd4 hides these unavoidable errors in debug mode as it retries the transaction and in this way presents a clean console that otherwise would cause panic to the operator."</I> - [John Talbot](https://github.com/ztalbot2000), developer of [homebridge-cmd4](https://github.com/ztalbot2000/homebridge-cmd4).
+
+# Beta Testing
+Now that this plugin has a Homebridge UI integration; I am able to publish beta or pre-releases. The good thing about this is that it is easy to roll back to the stable or latest release through the Homebridge UI if there are any issues. Your help in testing these beta releases and providing feedback means there is less chance of a full release breaking something for someone else or that you may be able to influence a feature more in a direction that suits you.
+
+If you would like to find out when I release betas for testing, it is good to click the `Watch` button in the top right corner of this repo and select `Custom` and then `Releases`. This will ensure you get an email every time I push a new release (including the beta releases) with new features or improvements!
