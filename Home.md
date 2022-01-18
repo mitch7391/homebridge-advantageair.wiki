@@ -1,6 +1,6 @@
 <p align="center">
 <img src="https://github.com/homebridge/branding/raw/master/logos/homebridge-wordmark-logo-vertical.png" width="150">
-<img src="https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/blob/beta/Screenshots/AdvAirLogo.png" width="220">
+<img src="https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/blob/master/Screenshots/AdvAirLogo.png" width="220">
 </p>
 
 # About
