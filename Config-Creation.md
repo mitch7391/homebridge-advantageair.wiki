@@ -347,7 +347,7 @@ If you do not have temperature sensors, you will want to configure your `Thermos
                         }
                     ],
                     "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
-                    "state_cmd_suffix": "${IP} noSensors"
+                    "state_cmd_suffix": "${IP}"
                 }                
 ```
 Here is a short description of each of the `Thermostat` accessory's directives:
@@ -371,7 +371,6 @@ Here is a short description of each of the `Thermostat` accessory's directives:
 * `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
    * `${IP}`: **Must always contain the IP address constant.**
    * `z01`: This one parameter defines your 'constant' or 'always open' zone. `z01`, `z02`, etc. **Only for temperature sensor users!**
-   * `noSensors`: This one parameter defines that you do not have temperature sensors. **Only for non-temperature sensor users!**
 
 
 ## Advanced Options
@@ -439,3 +438,48 @@ Here is a short description of each of the new `Thermostat` accessory's directiv
 * `"linkedTypes"`: Allows other homebridge-cmd4 accessories to be linked to the current accessory.
    * `"on"`: Unlike the other Fan accessory, this **must always be set to `"TRUE"`.
    * `"state_cmd_suffix"`: The `state_cmd_suffix` for this particular `linkedType` requires the parameter `fanSpeed` or it will not work correctly.
+
+
+### Timer
+This to used to integrate the 'timer' from your Advantage Air system into HomeKit; a will feature both functions for 'Countdown to On' and 'Countdown to Off' depending on if the system is running or not. HomeKit does not have a suitable accessory for this; so therefore you will need to configure a `Lightbulb` accessory. Your Advantage Air system can handle a timer of 720 minutes (12 hours) and the Lightbulb represents 0-100%; therefore a conversion is used for every 1% to be equal to 10 minutes. Keep this in mind when using your timer. The only difference for this Lightbulb versus the ones described above is the use of the constant `timer` in the `"state_cmd_suffix"`.
+
+```json
+                {
+                    "type": "Lightbulb",
+                    "displayName": "Living",
+                    "on": "FALSE",
+                    "brightness": 0,
+                    "name": "Living",
+                    "manufacturer": "Advantage Air Australia",
+                    "model": "e-zone",
+                    "serialNumber": "Fujitsu e-zone2",
+                    "queue": "A",
+                    "polling": [
+                        {
+                            "characteristic": "on"
+                        },
+                        {
+                            "characteristic": "brightness"
+                        }
+                    ],
+                    "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
+                    "state_cmd_suffix": "timer ${IP}"
+                },
+```
+Here is a short description of each of the `Lightbulb` accessory's directives:
+* `"type"`: The type of accessory we are defining. **Must always be set to `"Lightbulb"`.**
+* `"displayName"`: The display name of accessory we are defining. **Cannot be the exact same as any other accessory.**
+* `"on"`: This defines the `"on"` characteristic. **Must always be set to `"FALSE"`.**
+* `"brightness"`: This defines the `"brightness"` characteristic. **Must always be set to `0`.**
+* `"name"`: The name of accessory we are defining; should be set the same as `"displayName"`.
+* `"manufacturer"`: **Must always be set to `"Advantage Air Australia"`.**
+* `"model"`: This can be what ever you want it to be!
+* `"serialNumber"`: This can be what ever you want it to be!
+* `"queue"`: This defines the queue the accessory is a part of. **Must always be set to what you defined in the platform directives.**
+* `"polling"`:
+   * `"on"`: This defines polling for the `"on"` characteristic. **Must always be included.**  
+   * `"brightness"`: This defines polling for the `"brightness"` characteristic. **Must always be included.**
+* `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Shell Check Tool will define this for you (Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme)).
+* `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
+   * `timer`: This one parameter defines that the accessory is to be used as the timer. 
+   * `${IP}`: **Must always contain the IP address constant.**
