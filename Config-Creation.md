@@ -446,7 +446,7 @@ This to used to integrate the 'timer' from your Advantage Air system into HomeKi
 ```json
                 {
                     "type": "Lightbulb",
-                    "displayName": "Living",
+                    "displayName": "Aircon Duration",
                     "on": "FALSE",
                     "brightness": 0,
                     "name": "Living",
