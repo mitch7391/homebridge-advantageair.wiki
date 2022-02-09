@@ -76,7 +76,7 @@ At this stage we have not yet defined any accessories inside of the homebridge-c
 * `"name"`: **Must always be set to `"Cmd4"`.**
 * `"outputConstants"`: Tells homebridge-cmd4 to send strings "TRUE"/"FALSE" instead of 0/1 for all accessories. **Must always be set to `false`.**
 * `"statusMsg"`: Tells homebridge-cmd4 to log 'Set Status Message' for all Accessories. **Optional, set to `true` or `false`.**
-* `"timeout"`: Tells homebridge-cmd4 how long to wait before killing the state command of all polled characteristics. **Adjustable, set to `5000`.**
+* `"timeout"`: Tells homebridge-cmd4 how long to wait before killing the state command of all polled characteristics. **Adjustable, set to `60000`.**
 * `"stateChangeResponseTime"`: Tells homebridge-cmd4 how long to wait between a Set and Get command. **Must always be set to `0`.**
 * `"constants"`: An area to define constants in one place to be used throughout multiple accessories. In this case the IP Address of our Advantage Air system.
   * `"key"`: The key or constant to be used throughout the config. **Must always be set to `"${IP}"`.**
