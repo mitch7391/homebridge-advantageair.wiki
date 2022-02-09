@@ -46,7 +46,7 @@ You may or may not already have other accessories or platforms defined already. 
             "name": "Cmd4",
             "outputConstants": false,
             "statusMsg": true,
-            "timeout": 5000,
+            "timeout": 60000,
             "stateChangeResponseTime": 0,
             "constants": [
                 {
