@@ -440,7 +440,7 @@ For lights that do have dimming capability; you will want to configure the follo
                     ],
                     "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
                     "state_cmd_suffix": "'light:NAME' ${IP}"
-                }
+                },
 ```
 Here is a short description of each of the `Lightbulb` accessory's directives:
 * `"type"`: The type of accessory we are defining. **Must always be set to `"Lightbulb"`.**
@@ -461,7 +461,7 @@ Here is a short description of each of the `Lightbulb` accessory's directives:
    * `${IP}`: **Must always contain the IP address constant.**
 
 ### Garage Door Opener
-Fancy description to be added here soon; seriously you will love it.
+If your Advantage Air system is a MyPlace system with a Garage Door Opener integrated, you will now be able to add it into HomeKit and then view it in Apple CarPlay if you have it! You will want to configure the following `GarageDoorOpener` accessory.
 
 ```json
                 {
@@ -484,12 +484,27 @@ Fancy description to be added here soon; seriously you will love it.
                         }
                     ],
                     "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
-                    "state_cmd_suffix": "'thing:Garage' ${IP}"
-                }
+                    "state_cmd_suffix": "'thing:NAME' ${IP}"
+                },
 ```
 Here is a short description of each of the `GarageDoorOpener` accessory's directives:
-*
-
+* `"type"`: The type of accessory we are defining. **Must always be set to `"GarageDoorOpener"`.**
+* `"displayName"`: The display name of accessory we are defining. **Cannot be the exact same as any other accessory.**
+* `"obstructionDetected"`: This defines the `"obstructionDetected"` characteristic. **Must always be set to `"FALSE"`.**
+* `"currentDoorState"`: This defines the `"currentDoorState"` characteristic. **Must always be set to `1`.**
+* `"targetDoorState"`: This defines the `"targetDoorState"` characteristic. **Must always be set to `1`.**
+* `"name"`: The name of accessory we are defining; should be set the same as `"displayName"`.
+* `"manufacturer"`: **Must always be set to `"Advantage Air Australia"`.**
+* `"model"`: This can be what ever you want it to be!
+* `"serialNumber"`: This can be what ever you want it to be!
+* `"queue"`: This defines the queue the accessory is a part of. **Must always be set to what you defined in the platform directives.**
+* `"polling"`:
+   * `"currentDoorState"`: This defines polling for the `"currentDoorState"` characteristic. **Must always be included.** 
+   * `"targetDoorState"`: This defines polling for the `"targetDoorState"` characteristic. **Must always be included.**
+* `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Configuration Check Tool will define this for you (Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme)).
+* `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
+   * `'thing:NAME'`: This one parameter defines and differentiates various types of Advantage Air accessories. Where `NAME` is the name of the garage door in the MyPlace app.  
+   * `${IP}`: **Must always contain the IP address constant.**
 
 ## Advanced Options
 In **homebridge-cmd4-AdvantageAir** v3.1.0 and up, there is now the option to configure a `linkedType`; which allows two accessories to be connected to each other that usually are not. Here I will provide you with an example of how to achieve this through your `config.json` that only requires slight modifications. **Note:** after adding a `linkedType`, you may need to delete the original accessory's individual cache through the Homebridge UI Settings before it will work.
