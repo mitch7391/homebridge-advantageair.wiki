@@ -373,12 +373,13 @@ Here is a short description of each of the `Thermostat` accessory's directives:
    * `z01`: This one parameter defines your 'constant' or 'always open' zone. `z01`, `z02`, etc. **Only for temperature sensor users!**
 
 ## MyPlace Extras
-In **homebridge-cmd4-AdvantageAir** v3.3.0 and up, there is now the option for users with MyPlace extras to configure Lights and a Garage Door Opener as a part of the larger MyPlace smart home ecosystem.
+In **homebridge-cmd4-AdvantageAir** v3.3.0 and up, there is now the option for users with MyPlace extras to configure Lights and a Garage Door Opener as a part of the larger MyPlace smart home ecosystem. There are many MyPlace extras that we may not have added yet. If you have one you would like to add to this plug-in, please create an issue to get it added as a feature!
 
 ### Lightbulbs
-Fancy description to be added here soon; seriously you will love it.
+Unlike the zone control above that utilises the `Lightbulb` accessory, here we can use the `Lightbulb` accessory for an actual light! There are two types of lights available for homebridge-cmd4-AdvantageAir and it depends on if you have a simple on/off light or a dimmable light. You may have a combination of these lights throughout your home.
 
 #### Simple Light
+For lights that do not have dimming capability; you will want to configure the following `Lightbulb` accessory; repeat this for each light of this type that you require (with a different room name). The only difference in each instance is the use `'light:NAME'` in the `"state_cmd_suffix"`; where `NAME` is the name of the light found in the MyPlace app.
 
 ```json
                 {
@@ -412,10 +413,11 @@ Here is a short description of each of the `Lightbulb` accessory's directives:
    * `"on"`: This defines polling for the `"on"` characteristic. **Must always be included.**
 * `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Configuration Check Tool will define this for you (Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme)).
 * `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
-   * `'light: NAME'`: This one parameter defines and differentiates the Light from the Zones described earlier. Where `NAME` is the name of the Light. 
+   * `'light:NAME'`: This one parameter defines and differentiates the Light from the Zones described earlier. Where `NAME` is the name of the light in the MyPlace app. 
    * `${IP}`: **Must always contain the IP address constant.**
 
 #### Dimmable Light
+For lights that do have dimming capability; you will want to configure the following `Lightbulb` accessory; repeat this for each light of this type that you require (with a different room name). The only difference in each instance is the use `'light:NAME'` in the `"state_cmd_suffix"`; where `NAME` is the name of the light found in the MyPlace app.
 
 ```json
                 {
@@ -455,7 +457,7 @@ Here is a short description of each of the `Lightbulb` accessory's directives:
    * `"brightness"`: This defines polling for the `"brightness"` characteristic. **Must always be included.**
 * `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Configuration Check Tool will define this for you (Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme)).
 * `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
-   * `'light: NAME'`: This one parameter defines and differentiates the Light from the Zones described earlier. Where `NAME` is the name of the Light. 
+   * `'light:NAME'`: This one parameter defines and differentiates the Light from the Zones described earlier. Where `NAME` is the name of the light in the MyPlace app.  
    * `${IP}`: **Must always contain the IP address constant.**
 
 ### Garage Door Opener
