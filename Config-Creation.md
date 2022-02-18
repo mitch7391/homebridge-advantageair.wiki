@@ -379,7 +379,7 @@ In **homebridge-cmd4-AdvantageAir** v3.3.0 and up, there is now the option for u
 Unlike the zone control above that utilises the `Lightbulb` accessory, here we can use the `Lightbulb` accessory for an actual light! There are two types of lights available for homebridge-cmd4-AdvantageAir and it depends on if you have a simple on/off light or a dimmable light. You may have a combination of these lights throughout your home.
 
 #### Simple Light
-For lights that do not have dimming capability; you will want to configure the following `Lightbulb` accessory; repeat this for each light of this type that you require (with a different room name). The only difference in each instance is the use `'light:NAME'` in the `"state_cmd_suffix"`; where `NAME` is the name of the light found in the MyPlace app.
+For lights that do not have dimming capability; you will want to configure the following `Lightbulb` accessory; repeat this for each light of this type that you require (with a different room name). The only difference in each instance is the use `'light:NAME'` in the `"state_cmd_suffix"`; where `NAME` is the name of the light found in the MyPlace app; see [`NAME` Convention](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/wiki/Config-Creation/_edit#name-convention).
 
 ```json
                 {
@@ -413,11 +413,11 @@ Here is a short description of each of the `Lightbulb` accessory's directives:
    * `"on"`: This defines polling for the `"on"` characteristic. **Must always be included.**
 * `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Configuration Check Tool will define this for you (Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme)).
 * `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
-   * `'light:NAME'`: This one parameter defines and differentiates the Light from the Zones described earlier. Where `NAME` is the name of the light in the MyPlace app. 
+   * `'light:NAME'`: This one parameter defines and differentiates the Light from the Zones described earlier. Where `NAME` is the name of the light in the MyPlace app; see [`NAME` Convention](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/wiki/Config-Creation/_edit#name-convention). 
    * `${IP}`: **Must always contain the IP address constant.**
 
 #### Dimmable Light
-For lights that do have dimming capability; you will want to configure the following `Lightbulb` accessory; repeat this for each light of this type that you require (with a different room name). The only difference in each instance is the use `'light:NAME'` in the `"state_cmd_suffix"`; where `NAME` is the name of the light found in the MyPlace app.
+For lights that do have dimming capability; you will want to configure the following `Lightbulb` accessory; repeat this for each light of this type that you require (with a different room name). The only difference in each instance is the use `'light:NAME'` in the `"state_cmd_suffix"`; where `NAME` is the name of the light found in the MyPlace app; see [`NAME` Convention](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/wiki/Config-Creation/_edit#name-convention).
 
 ```json
                 {
@@ -457,7 +457,7 @@ Here is a short description of each of the `Lightbulb` accessory's directives:
    * `"brightness"`: This defines polling for the `"brightness"` characteristic. **Must always be included.**
 * `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Configuration Check Tool will define this for you (Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme)).
 * `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
-   * `'light:NAME'`: This one parameter defines and differentiates the Light from the Zones described earlier. Where `NAME` is the name of the light in the MyPlace app.  
+   * `'light:NAME'`: This one parameter defines and differentiates the Light from the Zones described earlier. Where `NAME` is the name of the light in the MyPlace app; see [`NAME` Convention](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/wiki/Config-Creation/_edit#name-convention).  
    * `${IP}`: **Must always contain the IP address constant.**
 
 ### Garage Door Opener
@@ -503,8 +503,16 @@ Here is a short description of each of the `GarageDoorOpener` accessory's direct
    * `"targetDoorState"`: This defines polling for the `"targetDoorState"` characteristic. **Must always be included.**
 * `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Configuration Check Tool will define this for you (Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme)).
 * `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
-   * `'thing:NAME'`: This one parameter defines and differentiates various types of Advantage Air accessories. Where `NAME` is the name of the garage door in the MyPlace app.  
+   * `'thing:NAME'`: This one parameter defines and differentiates various types of Advantage Air accessories. Where `NAME` is the name of the garage door in the MyPlace app; see [`NAME` Convention](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/wiki/Config-Creation/_edit#name-convention).  
    * `${IP}`: **Must always contain the IP address constant.**
+
+### `NAME` Convention
+In MyPlace App, the `NAME` of a light/thing is allowed to have more than 1 word separated by space(s) as long as it has less than 12 characters including the space(s).  The `NAME` of a light/thing is also not required to be unique. This Homebridge plug-in uses the `NAME` as identifier. As such the users will have to make sure that the `NAME` are permutationally unique otherwise the Homekit will get confused and will turn on/off more lights/things than intended.   
+
+Two lights with names 'Study DL' and 'DL Study' are permutationally non-unique and Homekit will turn on/off both lights whichever light you want to turn on/off. Two other lights with names 'Bath 2 DL', 'Bath 2 Ex DL' will also have ambiguity issue. While 'Bath 2 Ex DL' is unique, 'Bath 2 DL' is permutationally non-unique because the light 'Bath 2 Ex DL' also has 'Bath', '2' and 'DL' in it and hence will be seen by Homebridge plug-in as a match as well. 
+
+The easiest way to resolve this kind of ambiguity is to use underscore `_` instead of a space as word separator. Underscore `_` will make a multi-words `NAME` to become a single-word `NAME`, hence it will always be unique as long as you do not name them exactly the same. However, multi-words `NAME` with space(s) has its own advantage if you can make them all permutationally unique.  For example, if you have 5 lights in your kitchen with names 'Kitchen L1', 'Kitchen L2', 'Kitchen L3', 'Kitchen L4' and 'Kitchen L5', then you can ask Siri to turn on/off 'Kitchen', and all 5 lights will turn on/off without needing to set a Homekit scene to do so.
+
 
 ## Advanced Options
 In **homebridge-cmd4-AdvantageAir** v3.1.0 and up, there is now the option to configure a `linkedType`; which allows two accessories to be connected to each other that usually are not. Here I will provide you with an example of how to achieve this through your `config.json` that only requires slight modifications. **Note:** after adding a `linkedType`, you may need to delete the original accessory's individual cache through the Homebridge UI Settings before it will work.
@@ -571,7 +579,6 @@ Here is a short description of each of the new `Thermostat` accessory's directiv
 * `"linkedTypes"`: Allows other homebridge-cmd4 accessories to be linked to the current accessory.
    * `"on"`: Unlike the other Fan accessory, this **must always be set to `"TRUE"`.
    * `"state_cmd_suffix"`: The `state_cmd_suffix` for this particular `linkedType` requires the parameter `fanSpeed` or it will not work correctly.
-
 
 ### Timer
 This to used to integrate the 'timer' from your Advantage Air system into HomeKit; a will feature both functions for 'Countdown to On' and 'Countdown to Off' depending on if the system is running or not. HomeKit does not have a suitable accessory for this; so therefore you will need to configure a `Lightbulb` accessory. Your Advantage Air system can handle a timer of 720 minutes (12 hours) and the Lightbulb represents 0-100%; therefore a conversion is used for every 1% to be equal to 10 minutes. Keep this in mind when using your timer. The only difference for this Lightbulb versus the ones described above is the use of the constant `timer` in the `"state_cmd_suffix"`.
