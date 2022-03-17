@@ -624,3 +624,148 @@ Here is a short description of each of the `Lightbulb` accessory's directives:
 * `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
    * `timer`: This one parameter defines that the accessory is to be used as the timer. 
    * `${IP}`: **Must always contain the IP address constant.**
+
+### Multiple Aircons
+You may have an Advantage Air system that has more than one Air Conditioner; if the other aircons can be accessed from the same Advantage Air control tablet, then you can add them in your configuration with these extra steps. All it will require is adding the accessories related to that aircon as you have done with the first aircon and add another constant to the `"state_cmd_suffix"` of each accessory. Your other aircon (you can add up to 5 aircons!) will more than likely also have a fan, zones and maybe temperature sensors; each of these will require the new constant to be added. Aircon 1 will be the default and will not require a constant to be added, but aircon 2 will require constant `ac2`, aircon 3 will require `ac3`, and so forth for `ac4` and `ac5`. Here are some small examples of each accessory from aircon 2:
+
+```json
+                {
+                    "type": "Switch",
+                    "displayName": "Living",
+                    "on": "FALSE",
+                    "name": "Living",
+                    "manufacturer": "Advantage Air Australia",
+                    "model": "e-zone",
+                    "serialNumber": "Fujitsu e-zone2",
+                    "queue": "A",
+                    "polling": true,
+                    "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
+                    "state_cmd_suffix": "ac2 z01 ${IP}"
+                },
+
+```
+```json
+                {
+                    "type": "Lightbulb",
+                    "displayName": "Living Zone",
+                    "on": "FALSE",
+                    "brightness": 50,
+                    "name": "Living Zone",
+                    "manufacturer": "Advantage Air Australia",
+                    "model": "e-zone",
+                    "serialNumber": "Fujitsu e-zone2",
+                    "queue": "A",
+                    "polling": [
+                        {
+                            "characteristic": "on"
+                        },
+                        {
+                            "characteristic": "brightness"
+                        }
+                    ],
+                    "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
+                    "state_cmd_suffix": "ac2 z01 ${IP}"
+                },
+```
+```json
+                {
+                    "type": "TemperatureSensor",
+                    "subType": "tempSensor1",
+                    "displayName": "Living_Room",
+                    "currentTemperature": 25,
+                    "statusLowBattery": "BATTERY_LEVEL_LOW",
+                    "name": "Living_Room",
+                    "manufacturer": "Advantage Air Australia",
+                    "model": "e-zone",
+                    "serialNumber": "Fujitsu e-zone2",
+                    "queue": "A",
+                    "polling": [
+                        {
+                            "characteristic": "currentTemperature"
+                        },
+                        {
+                            "characteristic": "statusLowBattery"
+                        }
+                    ],
+                    "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
+                    "state_cmd_suffix": "ac2 z01 ${IP}"
+                },
+```
+```json
+                {
+                    "type": "Fan",
+                    "displayName": "Fan",
+                    "on": "FALSE",
+                    "rotationSpeed": 100,
+                    "name": "Fan",
+                    "manufacturer": "Advantage Air Australia",
+                    "model": "e-zone",
+                    "serialNumber": "Fujitsu e-zone2",
+                    "queue": "A",
+                    "polling": [
+                        {
+                            "characteristic": "on"
+                        },
+                        {
+                            "characteristic": "rotationSpeed"
+                        }
+                    ],
+                    "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
+                    "state_cmd_suffix": "ac2 ${IP}"
+                },
+```
+```json
+                {
+                    "type": "Thermostat",
+                    "displayName": "Aircon",
+                    "currentHeatingCoolingState": "OFF",
+                    "targetHeatingCoolingState": "OFF",
+                    "currentTemperature": 24,
+                    "targetTemperature": 24,
+                    "temperatureDisplayUnits": "CELSIUS",
+                    "name": "Aircon",
+                    "manufacturer": "Advantage Air Australia",
+                    "model": "e-zone",
+                    "serialNumber": "Fujitsu e-zone2",
+                    "queue": "A",
+                    "polling": [
+                        {
+                            "characteristic": "currentHeatingCoolingState"
+                        },
+                        {
+                            "characteristic": "targetHeatingCoolingState"
+                        },
+                        {
+                            "characteristic": "currentTemperature"
+                        },
+                        {
+                            "characteristic": "targetTemperature"
+                        }
+                    ],
+                    "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
+                    "state_cmd_suffix": "ac2 ${IP}",
+                    "linkedTypes": [
+                        {
+                            "type": "Fan",
+                            "displayName": "Fan Speed",
+                            "on": "TRUE",
+                            "rotationSpeed": 100,
+                            "name": "Fan Speed",
+                            "manufacturer": "Advantage Air Australia",
+                            "model": "e-zone",
+                            "serialNumber": "Fujitsu e-zone2",
+                            "queue": "A",
+                            "polling": [
+                                {
+                                    "characteristic": "on"
+                                },
+                                {
+                                    "characteristic": "rotationSpeed"
+                                }
+                            ],
+                            "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
+                            "state_cmd_suffix": "ac2 ${IP} fanSpeed"
+                        }
+                    ]
+                }
+```
