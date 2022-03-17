@@ -460,8 +460,8 @@ Here is a short description of each of the `Lightbulb` accessory's directives:
    * `'light:NAME'`: This one parameter defines and differentiates the Light from the Zones described earlier. Where `NAME` is the name of the light in the MyPlace app; see [`NAME` Convention](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/wiki/Config-Creation/_edit#name-convention).  
    * `${IP}`: **Must always contain the IP address constant.**
 
-### Garage Door Opener
-If your Advantage Air system is a MyPlace system with a Garage Door Opener integrated, you will now be able to add it into HomeKit and then view it in Apple CarPlay if you have it! You will want to configure the following `GarageDoorOpener` accessory.
+### Garage Door and Gate
+If your Advantage Air system is a MyPlace system with a Garage Door or Gate integrated, you will now be able to add it into HomeKit as a Garage Door Opener and then view it in Apple CarPlay if you have it! You will want to configure the following `GarageDoorOpener` accessory for both the Garage Door and the Gate.
 
 ```json
                 {
@@ -505,6 +505,7 @@ Here is a short description of each of the `GarageDoorOpener` accessory's direct
 * `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
    * `'thing:NAME'`: This one parameter defines and differentiates various types of Advantage Air accessories. Where `NAME` is the name of the garage door in the MyPlace app; see [`NAME` Convention](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/wiki/Config-Creation/_edit#name-convention).  
    * `${IP}`: **Must always contain the IP address constant.**
+   * `flip`: This one parameter is optional and is only used in the case where Advantage Air has installed your Garage Door or Gate open/close position the wrong way around. 
 
 ### `NAME` Convention
 In MyPlace App, the `NAME` of a light/thing is allowed to have more than 1 word separated by space(s) as long as it has less than 12 characters including the space(s).  The `NAME` of a light/thing is also not required to be unique. This Homebridge plug-in uses the `NAME` as identifier. As such the users will have to make sure that the `NAME` are permutationally unique otherwise the Homekit will get confused and will turn on/off more lights/things than intended.   
