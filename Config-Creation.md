@@ -279,44 +279,7 @@ Here is a short description of each of the `Fan` accessory's directives:
 
 
 ## Thermostat
-Every Advantage Air system will have a Cool mode and a Heat mode; these are the two modes we make use of and are coupled together in HomeKit and represented as the `Thermostat` accessory. It should be noted that HomeKit does not make use of Advantage Air's Dry mode and the HomeKit `Thermostat`'s Auto mode will not be made use of. The `Thermostat` will also give you the ability to set the temperature you want your house to be (even if you do not own temperature sensors) and it will set the same temperature to all zones as well. There is a slight difference in the parameters set in the `"state_cmd_suffix"` for temperature sensor users and non-temperature sensor users.
-
-If you have temperature sensors, you will want to configure your `Thermostat` with the following config.
-
-```json
-                {
-                    "type": "Thermostat",
-                    "displayName": "Aircon",
-                    "currentHeatingCoolingState": "OFF",
-                    "targetHeatingCoolingState": "OFF",
-                    "currentTemperature": 25,
-                    "targetTemperature": 25,
-                    "temperatureDisplayUnits": "CELSIUS",
-                    "name": "Aircon",
-                    "manufacturer": "Advantage Air Australia",
-                    "model": "e-zone",
-                    "serialNumber": "Fujitsu e-zone2",
-                    "queue": "A",
-                    "polling": [
-                        {
-                            "characteristic": "currentHeatingCoolingState"
-                        },
-                        {
-                            "characteristic": "targetHeatingCoolingState"
-                        },
-                        {
-                            "characteristic": "currentTemperature"
-                        },
-                        {
-                            "characteristic": "targetTemperature"
-                        }
-                    ],
-                    "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
-                    "state_cmd_suffix": "z01 ${IP}"
-                }                
-
-```
-If you do not have temperature sensors, you will want to configure your `Thermostat` with the following config.
+Every Advantage Air system will have a Cool mode and a Heat mode; these are the two modes we make use of and are coupled together in HomeKit and represented as the `Thermostat` accessory. It should be noted that HomeKit does not make use of Advantage Air's Dry mode and the HomeKit `Thermostat`'s Auto mode will not be made use of. The `Thermostat` will also give you the ability to set the temperature you want your house to be (even if you do not own temperature sensors) and it will set the same temperature to all zones as well.
 
 ```json
                 {
@@ -349,6 +312,7 @@ If you do not have temperature sensors, you will want to configure your `Thermos
                     "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
                     "state_cmd_suffix": "${IP}"
                 }                
+
 ```
 Here is a short description of each of the `Thermostat` accessory's directives:
 * `"type"`: The type of accessory we are defining. **Must always be set to `"Thermostat"`.**
@@ -370,7 +334,6 @@ Here is a short description of each of the `Thermostat` accessory's directives:
 * `"state_cmd"`: The file path used to execute the bash script. The Advantage Air Configuration Check Tool will define this for you (Step 9 in the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme)).
 * `"state_cmd_suffix"`: A string appended to the `"state_cmd"` to pass on extra parameters.
    * `${IP}`: **Must always contain the IP address constant.**
-   * `z01`: This one parameter defines your 'constant' or 'always open' zone. `z01`, `z02`, etc. **Only for temperature sensor users!**
 
 ## MyPlace Extras
 In **homebridge-cmd4-AdvantageAir** v3.3.0 and up, there is now the option for users with MyPlace extras to configure Lights and a Garage Door Opener as a part of the larger MyPlace smart home ecosystem. There are many MyPlace extras that we may not have added yet. If you have one you would like to add to this plug-in, please create an issue to get it added as a feature!
@@ -519,7 +482,7 @@ The easiest way to resolve this kind of ambiguity is to use underscore `_` inste
 In **homebridge-cmd4-AdvantageAir** v3.1.0 and up, there is now the option to configure a `linkedType`; which allows two accessories to be connected to each other that usually are not. Here I will provide you with an example of how to achieve this through your `config.json` that only requires slight modifications. **Note:** after adding a `linkedType`, you may need to delete the original accessory's individual cache through the Homebridge UI Settings before it will work.
 
 ### Thermostat with Fan Speed
-This will create a 'Fan Speed' `Fan` accessory coupled with the existing `Thermostat` accessory; with the purpose to allow you to set `low`, `medium`, `high`, `auto`/`ezfan` whilst running in `cool` or `heat` mode. Where 1-33% in HomeKit will set the Advantage Air system to `low`, 34-67% will set to `medium`, 68-99% will set to high and 100% will set to `auto` or `ezfan`. Like the standard `Thermostat` above, there is a slight difference in the parameters set in the `"state_cmd_suffix"` for temperature sensor users and non-temperature sensor users; please apply the same rules here.
+This will create a 'Fan Speed' `Fan` accessory coupled with the existing `Thermostat` accessory; with the purpose to allow you to set `low`, `medium`, `high`, `auto`/`ezfan` whilst running in `cool` or `heat` mode. Where 1-33% in HomeKit will set the Advantage Air system to `low`, 34-67% will set to `medium`, 68-99% will set to high and 100% will set to `auto` or `ezfan`.
 
 ```json
                 {
@@ -550,7 +513,7 @@ This will create a 'Fan Speed' `Fan` accessory coupled with the existing `Thermo
                         }
                     ],
                     "state_cmd": "'/usr/local/lib/node_modules/homebridge-cmd4-advantageair/AdvAir.sh'",
-                    "state_cmd_suffix": "z01 ${IP}",
+                    "state_cmd_suffix": "${IP}",
                     "linkedTypes": [
                         {
                             "type": "Fan",
