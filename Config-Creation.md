@@ -57,7 +57,7 @@ You may or may not already have other accessories or platforms defined already. 
             "queueTypes": [
                 {
                     "queue": "A",
-                    "queueType": "WoRm"
+                    "queueType": "WoRm2"
                 }
             ],
             "accessories": [
@@ -83,7 +83,7 @@ At this stage we have not yet defined any accessories inside of the homebridge-c
   * `"value"`: The value set for your key or constant. **Must always be set to the IP Address of your Advantage Air System.**
 * `"queueTypes"`: Please read more [here](https://github.com/ztalbot2000/homebridge-cmd4/blob/master/docs/Developers.md#priority-queued-polling) if you want a full description on Priority Queuing.
   * `"queue"`: Much like `"key"`, this is the name of the particular queue you are setting. I have named mine queue `A` and have other queues defined for other projects that use homebridge-cmd4.      
-   * `"queueType"`: Due to the read/write limitations of the Advantage Air control units; we have to use WoRm (Write once Read Many) priority queued polling. **Must always be set to `"WoRm"`.**
+   * `"queueType"`: Due to the read/write limitations of the Advantage Air control units; we have to use WoRm2 (Write once Read Many) priority queued polling. **Must always be set to `"WoRm2"`.**
 
 Now that we have defined the platform directives, we are ready to start adding accessories for Advantage Air.
 
