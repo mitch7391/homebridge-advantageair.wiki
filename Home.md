@@ -6,16 +6,23 @@
 # About
 You may or may not be aware but **homebridge-cmd4-AdvantageAir** is not its own independent plugin and requires [homebridge-cmd4](https://github.com/ztalbot2000/homebridge-cmd4) to operate. This 'pseudo-plugin' only provides you with the bash script and a delivery method for me to keep your script up to date with the latest features.
 
-Due to the current limitations in HomeKit, multi-zoned ducted air conditioners are not represented as a single accessory. Our work around here is two create multiple accessories:
+## Air Conditioning
+Due to the current limitations in HomeKit, multi-zoned ducted air conditioners are not represented as a single accessory. Our work around here is to create multiple accessories:
 * A Thermostat with modes <B>OFF/HEAT/COOL</B> using the Advantage Air 'constant' zone (usually zone 1 in a one 'constant zone' setup) as the measured temperature for feedback. A linked Fan Speed accessory has been added to allow you to control the speed of your Advantage Air system in Thermostat mode.
-   * <B><I>NOTE:</B></I> <B>AUTO</B> mode in HomeKit is not used in Advantage Air controllers, so it will set the controller to <B>OFF</B>. Setting <B>DRY</B> mode from the controller will then represent in HomeKit as <B>OFF</B>. 
+   * <B><I>NOTE:</B></I> <B>AUTO</B> mode in HomeKit is not used in Advantage Air controllers, so it will not issue a command when selected. Setting <B>DRY</B> mode from the controller will then represent in HomeKit as <B>OFF</B>. 
 * A Fan with modes <B>OFF/ON</B> and speed control as percentage (1-33% as low, 34-67% as medium, 68-99% as high and 100% as 'auto' or 'ezfan') for the controller's <B>FAN</B> mode. 
    * <B><I>NOTE:</B></I> Turning the Fan accessory on in HomeKit will turn off the Thermostat accessory, and turning the Thermostat accessory on in HomeKit will turn off the Fan Accessory. When the Fan is turned on in HomeKit, it will return to the last known speed.
 * Temperature Sensors with feedback from each zone. These also include the <B>FAULT</B> status in the accessory, this is determined by the error codes produced by the controller. 
    * <B><I>NOTE:</B></I> According to the Advantage Air developers there is only one fault code; which is used for low battery, dead battery and loss of connection to sensor. I could not get any further information about this and have only seen one fault myself.
 * Switches with feedback to open and close each zone for users with Temperature Sensors. These users only need to open and close the zones. 
    * <B><I>NOTE: I do not recommend adding your 'constant zones' (usually zone 1, but there can be a second; represented as a 'C' in the app) as a Switch in HomeKit as this zone is not meant to be turned off. I am not responsible for any damage to your ducting if you do manage to shut this zone (not sure it is possible, but just in case) and run the air conditioner.</B></I>
-* Light Bulbs are to be used in place of Switches for users without Temperature Sensors. These users will need to control the percentage open of their zones unlike the users with Temperature Sensors.
+* Lightbulbs are to be used in place of Switches for users without Temperature Sensors. These users will need to control the percentage open of their zones unlike the users with Temperature Sensors.
+
+## MyPlace Extras
+Some users will have MyPlace with additional smart 'extras'; this will include actual lights (simple and dimmable), garage doors, gates, blinds, motion sensors, etc. Currently we have only added support for the following MyPlace extras:
+
+* Lightbulb.
+* Garage Door / Gate (HomeKit uses the same accessory for both).
 
 # Potential Device Limitations
 What we have discovered from over 8 months of improving performance and reducing Homebridge/cmd4 log warnings: 
