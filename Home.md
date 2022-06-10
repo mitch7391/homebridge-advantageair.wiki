@@ -9,7 +9,7 @@ You may or may not be aware but **homebridge-cmd4-AdvantageAir** is not its own 
 ## Air Conditioning
 Due to the current limitations in HomeKit, multi-zoned ducted air conditioners are not represented as a single accessory. Our work around here is to create multiple accessories:
 * A Thermostat with modes <B>OFF/HEAT/COOL</B> using the Advantage Air 'constant' zone (usually zone 1 in a one 'constant zone' setup) as the measured temperature for feedback. A linked Fan Speed accessory has been added to allow you to control the speed of your Advantage Air system in Thermostat mode.
-   * <B><I>NOTE:</B></I> <B>AUTO</B> mode in HomeKit is not used in Advantage Air controllers, so it will not issue a command when selected. Setting <B>DRY</B> mode from the controller will then represent in HomeKit as <B>OFF</B>. 
+   * <B><I>NOTE:</B></I> <B>AUTO</B> mode in HomeKit is used to turn on <B>DRY</B> mode in the Advantage Air controllers. Setting <B>DRY</B> mode from the controller will then represent in HomeKit as <B>AUTO</B>. 
 * A Fan with modes <B>OFF/ON</B> and speed control as percentage (1-33% as low, 34-67% as medium, 68-99% as high and 100% as 'auto' or 'ezfan') for the controller's <B>FAN</B> mode. 
    * <B><I>NOTE:</B></I> Turning the Fan accessory on in HomeKit will turn off the Thermostat accessory, and turning the Thermostat accessory on in HomeKit will turn off the Fan Accessory. When the Fan is turned on in HomeKit, it will return to the last known speed.
 * Temperature Sensors with feedback from each zone. These also include the <B>FAULT</B> status in the accessory, this is determined by the error codes produced by the controller. 
