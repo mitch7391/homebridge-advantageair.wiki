@@ -545,7 +545,7 @@ Here is a short description of each of the new `Thermostat` accessory's directiv
    * `"state_cmd_suffix"`: The `state_cmd_suffix` for this particular `linkedType` requires the parameter `fanSpeed` or it will not work correctly.
 
 ### Timer
-This to used to integrate the 'timer' from your Advantage Air system into HomeKit; a will feature both functions for 'Countdown to On' and 'Countdown to Off' depending on if the system is running or not. HomeKit does not have a suitable accessory for this; so therefore you will need to configure a `Lightbulb` accessory. Your Advantage Air system can handle a timer of 720 minutes (12 hours) and the Lightbulb represents 0-100%; therefore a conversion is used for every 1% to be equal to 10 minutes. Keep this in mind when using your timer. The only difference for this Lightbulb versus the ones described above is the use of the constant `timer` in the `"state_cmd_suffix"`.
+This to used to integrate the 'timer' from your Advantage Air system into HomeKit; a will feature both functions for 'Countdown to On' and 'Countdown to Off' depending on if the system is running or not. HomeKit does not have a suitable accessory for this; so therefore you will need to configure a `Lightbulb` accessory. Your Advantage Air system can handle a timer of 720 minutes (12 hours) and the Lightbulb represents 0-100%; to keep it easy for users to convert on the fly, we have made 10% equal 1 hour and therefore means you can only set a maximum timer of 10 hours (100%). Keep this in mind when using your timer. The only difference for this Lightbulb versus the ones described above is the use of the constant `timer` in the `"state_cmd_suffix"`.
 
 ```json
                 {
