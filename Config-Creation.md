@@ -9,7 +9,6 @@ For HOOBS users there is no access to the Homebridge web UI, so for HOOBS users 
 From here, it will talk to your Advantage Air system and work out all of the accessories you will require and craft those into a new `config.json` file. It will then automatically modify your Homebridge `config.json` for you and ask you to reboot. This will not overwrite any existing cmd4 accessories you may have outside of this project and it will take a backup of your original Homebridge `config.json` just in case.
 
 ## HOOBS Terminal Instructions
-
 1. Open your terminal.
 2. Type the following to go to your home directory:
 ```
@@ -32,7 +31,7 @@ Then execute the following command:
 ```
 $config1
 ```
-Follow the prompts on your terminal and enjoy!
+**Follow the prompts on your terminal and enjoy!**
 
 5. b) If the response returned from `Step 4` contains multiple file paths, copy and paste the following command to select the first file path:
 ```
@@ -52,10 +51,91 @@ Then continue with the following command:
 ```
 $config2
 ```
-Follow the prompts on your terminal and enjoy!
+**Follow the prompts on your terminal and enjoy!**
+
 5. c) If you experience anything different from the above, please raise an [Support Request](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/issues/new/choose) issue for help.
 
 ## Homebridge Terminal Instructions
+1. Open your terminal.
+2. Type the following to go to your home directory:
+```
+cd
+```
+3. Copy and paste the following command to locate your `ConfigCreator` script:
+```
+config1=$(find /usr/local/lib -name ConfigCreator.sh 2>&1|grep -v find|grep -v System|grep -v cache|grep node_modules|grep cmd4-advantageair|grep ConfigCreator.sh)
+```
+4. Type the following to view the contents of what was found:
+```
+echo "$config1"
+```
+5. a) If the response returned from `Step 4` looks like the following (file path name at **XXXX** can differ):
+```
+/usr/local/lib/XXXX/node_modules/homebridge-cmd4-advantageair/ConfigCreator.sh
+```
+Then execute the following command:
+```
+$config1
+```
+**Follow the prompts on your terminal and enjoy!**
+
+5. b) If the response returned from `Step 4` contains multiple file paths, copy and paste the following command to select the first file path:
+```
+config2=$(echo "${config1}"|sed -n 1p)
+```
+If you want to use the second file path instead, then change `1p` in the above command to `2p`, and so on.
+
+Type the following to view the contents of what was found:
+```
+echo "$config2"
+``` 
+If the response returned looks like the following (file path name at **XXXX** can differ):
+```
+/var/lib/hoobs/XXXX/node_modules/homebridge-cmd4-advantageair/ConfigCreator.sh
+```
+Then continue with the following command:
+```
+$config2
+```
+**Follow the prompts on your terminal and enjoy!**
+
+5. c) i) If the response returned from `Step 4` contains no result, copy and paste the following command:
+```
+config1=$(find /usr/lib -name ConfigCreator.sh 2>&1|grep -v find|grep -v System|grep -v cache|grep node_modules|grep cmd4-advantageair|grep ConfigCreator.sh)
+```
+Type the following to view the contents of what was found:
+```
+echo "$config1"
+``` 
+If the response returned looks like the following (file path name at **XXXX** can differ):
+```
+/usr/lib/XXXX/node_modules/homebridge-cmd4-advantageair/ConfigCreator.sh
+```
+Then continue with the following command:
+```
+$config1
+```
+5. c) ii) If the response returned from `Step 5 c) i)` contains multiple file paths, copy and paste the following command to select the first file path:
+```
+config2=$(echo "${config1}"|sed -n 1p)
+```
+If you want to use the second file path instead, then change `1p` in the above command to `2p`, and so on.
+
+Type the following to view the contents of what was found:
+```
+echo "$config2"
+``` 
+If the response returned looks like the following (file path name at **XXXX** can differ):
+```
+/usr/XXXX/XXXX/XXXX/node_modules/homebridge-cmd4-advantageair/ConfigCreator.sh
+```
+Then continue with the following command:
+```
+$config2
+```
+**Follow the prompts on your terminal and enjoy!**
+
+5. c) iii) If you experience anything different from the above, please raise an [Support Request](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/issues/new/choose) issue for help.
 
 # Config Options
 ## Platform Directives
