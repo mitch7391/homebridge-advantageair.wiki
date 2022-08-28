@@ -1,31 +1,61 @@
 # Introduction
 This guide provides a demonstration of all of the options available for **homebridge-cmd4-AdvantageAir** and how to build your `config.json`. You may or may not be aware but homebridge-cmd4-AdvantageAir is not its own independent plugin and requires [homebridge-cmd4](https://github.com/ztalbot2000/homebridge-cmd4) to operate. This 'pseudo-plugin' only provides you with the bash script and a delivery method for me to keep your script up to date with the latest features. This will mean that when it comes to creating your `config.json`; you will actually be editing the config for **homebridge-cmd4**.
 
-# ConfigCreator Instructions
-The `ConfigCreator` script was designed for users who have a larger MyPlace system with Lights, Garage Doors, etc.; some of these users can have over 100 accessories and this can be very painful to create a cmd4 `config.json` for! New and existing users can still benefit from using this script also if they do not want to create the config themselves. 
+# ConfigCreator
+The `ConfigCreator` UI was originally designed for users who have a larger MyPlace system with Lights, Garage Doors, etc.; some of these users can have over 100 accessories and this can be very painful to create a cmd4 `config.json` for! However, new and existing users can still benefit from using this script also if they do not want to create their config manually. Homebridge users with access to the Homebridge web UI can easily run the `ConfigCreator` from the `homebridge-cdm4-advantageair` plug-in settings as described on the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme).
 
-The script when run, will prompt you for the IP address of your Advantage Air system and ask if you have a second or third IP address (users with more than one control tablet). From here, it will talk to your Advantage Air system and work out all of the accessories you will require and craft those into a new `config.json` file. You will then have the choice of if you want it to automatically modify your Homebridge 'config.json' for you or if you would rather copy and paste the newly generated file into your Homebridge 'config.json' yourself. 
+For HOOBS users there is no access to the Homebridge web UI, so for HOOBS users and Homebridge users without access to the web UI; these users will need to run the `ConfigCreator` from their terminal. The script when run, will prompt you for a name for the system (the default is Aircon), it will then prompt you for the IP address of your Advantage Air system, it will ask if you have a second or third IP address (users with more than one control tablet) and finally if you would like to set your fan up as a 'Switch' accessory or a 'Fan' accessory.
 
-This will not overwrite any existing cmd4 accessories you may have outside of this project and it will take a backup of your original Homebridge 'config.json' just in case.
+From here, it will talk to your Advantage Air system and work out all of the accessories you will require and craft those into a new `config.json` file. It will then automatically modify your Homebridge `config.json` for you and ask you to reboot. This will not overwrite any existing cmd4 accessories you may have outside of this project and it will take a backup of your original Homebridge `config.json` just in case.
 
-1. Open your Homebridge UI terminal or through ssh.
-2. Go to your home directory:
+## HOOBS Terminal Instructions
+
+1. Open your terminal.
+2. Type the following to go to your home directory:
 ```
 cd
+```
+3. Copy and paste the following command to locate your `ConfigCreator` script:
+```
+config1=$(find /var/lib/hoobs -name ConfigCreator.sh 2>&1|grep -v find|grep -v System|grep -v cache|grep node_modules|grep cmd4-advantageair|grep ConfigCreator.sh)
+```
+4. Type the following to view the contents of what was found:
+```
+echo "$config1"
+```
+5. a) If the response returned from `Step 4` looks like the following (file path name at **XXXX** can differ):
+```
+/var/lib/hoobs/XXXX/node_modules/homebridge-cmd4-advantageair/ConfigCreator.sh
+```
+Then execute the following command:
+
+```
+$config1
+```
+Follow the prompts on your terminal and enjoy!
+
+5. b) If the response returned from `Step 4` contains multiple file paths, copy and paste the following command to select the first file path:
+```
+config2=$(echo "${config1}"|sed -n 1p)
+```
+If you want to use the second file path instead, then change `1p` in the above command to `2p`, and so on.
+
+Type the following to view the contents of what was found:
+```
+echo "$config2"
 ``` 
-3. Copy and paste the following command (this may take a few minutes):
+If the response returned looks like the following (file path name at **XXXX** can differ):
 ```
-config=$(find / -name 'ConfigCreator.sh' 2>&1 | grep -v find | grep node_modules)
+/var/lib/hoobs/XXXX/node_modules/homebridge-cmd4-advantageair/ConfigCreator.sh
 ```
-4. Copy and paste the following command:
+Then continue with the following command:
 ```
-$config
+$config2
 ```
-5. You will now be prompted by the following message:
-```
-Please enter your AdvantageAir system IP address (xxx.xxx.xxx.xxx):
-```
-6. Continue to follow the prompts in your terminal and enjoy!
+Follow the prompts on your terminal and enjoy!
+5. c) If you experience anything different from the above, please raise an [Support Request](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/issues/new/choose) issue for help.
+
+## Homebridge Terminal Instructions
 
 # Config Options
 ## Platform Directives
