@@ -91,7 +91,7 @@ echo "$config2"
 ``` 
 If the response returned looks like the following (file path name at **XXXX** can differ):
 ```
-/var/lib/hoobs/XXXX/node_modules/homebridge-cmd4-advantageair/ConfigCreator.sh
+/var/local/lib/XXXX/node_modules/homebridge-cmd4-advantageair/ConfigCreator.sh
 ```
 Then continue with the following command:
 ```
@@ -127,7 +127,7 @@ echo "$config2"
 ``` 
 If the response returned looks like the following (file path name at **XXXX** can differ):
 ```
-/usr/XXXX/XXXX/XXXX/node_modules/homebridge-cmd4-advantageair/ConfigCreator.sh
+/usr/lib/XXXX/node_modules/homebridge-cmd4-advantageair/ConfigCreator.sh
 ```
 Then continue with the following command:
 ```
