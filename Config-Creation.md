@@ -137,6 +137,96 @@ $config2
 
 5. c) iii) If you experience anything different from the above, please raise an [Support Request](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/issues/new/choose) issue for help.
 
+# CheckConfig
+The `CheckConfig` UI was originally designed to check over your installation and config to make sure you have everything correct and to reduce fault finding efforts. Homebridge users with access to the Homebridge web UI can easily run the `CheckConfig` from the `homebridge-cdm4-advantageair` plug-in settings as described on the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme).
+
+As discussed above, HOOBS users do not have access to the Homebridge web UI, so for HOOBS users and Homebridge users without access to the web UI; these users will need to run the `CheckConfig` from their terminal. The script when called, will run through all the requirements of the plug-in installation steps and your config. On a success it will say Passed; if something is incorrect, an error message will pop up telling you what it is that you have missed and need to address. 
+
+## HOOBS Terminal Instructions
+1. Open your terminal.
+2. Type the following to go to your home directory:
+```
+cd
+```
+3. Copy and paste the following command to locate your `CheckConfig` script:
+```
+check1=$(find /var/lib/hoobs -name CheckConfig.sh 2>&1|grep -v find|grep -v System|grep -v cache|grep node_modules|grep cmd4-advantageair|grep CheckConfig.sh)
+```
+4. Type the following to view the contents of what was found:
+```
+echo "$check1"
+```
+
+5. a) If the response returned from `Step 4` looks like the following (file path name at **XXXX** can differ):
+```
+/var/lib/hoobs/XXXX/node_modules/homebridge-cmd4-advantageair/CheckConfig.sh
+```
+
+Then execute the following command:
+
+```
+$check1
+```
+**Follow the prompts on your terminal and enjoy!**
+
+5. b) If the response returned from `Step 4` contains multiple file paths, copy and paste the following command to select the first file path:
+```
+check2=$(echo "${check1}"|sed -n 1p)
+```
+If you want to use the second file path instead, then change `1p` in the above command to `2p`, and so on.
+
+Type the following to view the contents of what was found:
+```
+echo "$check2"
+```
+5. c) If you experience anything different from the above, please raise an [Support Request](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/issues/new/choose) issue for help.
+
+## Homebridge Terminal Instructions
+1. Open your terminal.
+2. Type the following to go to your home directory:
+```
+cd
+```
+3. Copy and paste the following command to locate your `CheckConfig` script:
+```
+check1=$(find /usr/local/lib -name CheckConfig.sh 2>&1|grep -v find|grep -v System|grep -v cache|grep node_modules|grep cmd4-advantageair|grep CheckConfig.sh)
+```
+OR
+
+```
+check1=$(find /usr/lib -name CheckConfig.sh 2>&1|grep -v find|grep -v System|grep -v cache|grep node_modules|grep cmd4-advantageair|grep CheckConfig.sh)
+```
+4. Type the following to view the contents of what was found:
+```
+echo "$check1"
+```
+5. a) If the response returned from `Step 4` looks like the following (file path name at **XXXX** can differ):
+```
+/usr/local/lib/XXXX/node_modules/homebridge-cmd4-advantageair/CheckConfig.sh
+```
+OR
+```
+/usr/lib/XXXX/node_modules/homebridge-cmd4-advantageair/CheckConfig.sh
+```
+Then execute the following command:
+
+```
+$check1
+```
+**Follow the prompts on your terminal and enjoy!**
+
+5. b) If the response returned from `Step 4` contains multiple file paths, copy and paste the following command to select the first file path:
+```
+check2=$(echo "${check1}"|sed -n 1p)
+```
+If you want to use the second file path instead, then change `1p` in the above command to `2p`, and so on.
+
+Type the following to view the contents of what was found:
+```
+echo "$check2"
+```
+5. c) If you experience anything different from the above, please raise an [Support Request](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/issues/new/choose) issue for help.
+
 # Config Options
 ## Platform Directives
 We will start start out with the very basics of a Homebridge `config.json`.
