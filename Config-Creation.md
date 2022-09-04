@@ -140,7 +140,7 @@ $config2
 # CheckConfig
 The `CheckConfig` UI was originally designed to check over your installation and config to make sure you have everything correct and to reduce fault finding efforts. Homebridge users with access to the Homebridge web UI can easily run the `CheckConfig` from the `homebridge-cdm4-advantageair` plug-in settings as described on the [README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir#readme).
 
-As discussed above, HOOBS users do not have access to the Homebridge web UI, so for HOOBS users and Homebridge users without access to the web UI; these users will need to run the `CheckConfig` from their terminal. The script when called, will run through all the requirements of the plug-in installation steps and your config. On a success it will say Passed; if something is incorrect, an error message will pop up telling you what it is that you have missed and need to address. 
+As discussed above, HOOBS users do not have access to the Homebridge web UI, so for HOOBS users and Homebridge users without access to the web UI; they will need to run the `CheckConfig` from their terminal. The script when called, will run through all the requirements of the plug-in installation steps and your config. On a success it will say Passed; if something is incorrect, an error message will pop up telling you what it is that you have missed and need to address. 
 
 ## HOOBS Terminal Instructions
 1. Open your terminal.
