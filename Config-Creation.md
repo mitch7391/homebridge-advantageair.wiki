@@ -1,3 +1,16 @@
+> [!IMPORTANT]
+> **Legacy v3 Documentation**
+>
+> This guide applies to the original **Cmd4-based Homebridge Advantage Air v3 plugin**. It is preserved for existing users and historical reference.
+>
+> **Native v4 does not require Cmd4, shell scripts or the Config Creator.** It uses a standalone Homebridge plugin with its own configuration interface.
+
+### Related Documentation
+
+- [Legacy v3 Overview](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/wiki/Legacy-v3-Overview)
+- [Original v3-maintenance branch](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/tree/v3-maintenance)
+- [Native v4 documentation](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/tree/v4-beta/docs)
+
 # Introduction
 This guide provides a demonstration of all of the options available for **homebridge-cmd4-AdvantageAir** and how to build your `config.json`. You may or may not be aware but homebridge-cmd4-AdvantageAir is not its own independent plugin and requires [homebridge-cmd4](https://github.com/ztalbot2000/homebridge-cmd4) to operate. This 'pseudo-plugin' only provides you with the bash script and a delivery method for me to keep your script up to date with the latest features. This will mean that when it comes to creating your `config.json`; you will actually be editing the config for **homebridge-cmd4**.
 
