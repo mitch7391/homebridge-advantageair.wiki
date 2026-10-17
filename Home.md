@@ -1,34 +1,65 @@
+
+# Homebridge Advantage Air
+
 <p align="center">
-<img src="https://github.com/homebridge/branding/raw/master/logos/homebridge-wordmark-logo-vertical.png" width="150">
-<img src="https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/blob/master/Screenshots/AdvAirLogo.png" width="220">
+  <img src="https://raw.githubusercontent.com/mitch7391/homebridge-cmd4-AdvantageAir/cf14130ad31acd676c963b304d8943565a617eb2/assets/settings-header.png" alt="Homebridge Advantage Air" width="640">
 </p>
 
-# About
-You may or may not be aware but **homebridge-cmd4-AdvantageAir** is not its own independent plugin and requires [homebridge-cmd4](https://github.com/ztalbot2000/homebridge-cmd4) to operate. This 'pseudo-plugin' only provides you with the bash script and a delivery method for me to keep your script up to date with the latest features.
+<p align="center">
+  <strong>The original Homebridge integration for Advantage Air systems.</strong>
+</p>
 
-## Air Conditioning
-Due to the current limitations in HomeKit, multi-zoned ducted air conditioners are not represented as a single accessory. Our work around here is to create multiple accessories:
-* A Thermostat with modes <B>OFF/HEAT/COOL</B> using the Advantage Air 'constant' zone (usually zone 1 in a one 'constant zone' setup) as the measured temperature for feedback. A linked Fan Speed accessory has been added to allow you to control the speed of your Advantage Air system in Thermostat mode.
-   * <B><I>NOTE:</B></I> <B>AUTO</B> mode in HomeKit is used to turn on <B>DRY</B> mode in the Advantage Air controllers. Setting <B>DRY</B> mode from the controller will then represent in HomeKit as <B>AUTO</B>. 
-* A Fan with modes <B>OFF/ON</B> and speed control as percentage (1-33% as low, 34-67% as medium, 68-99% as high and 100% as 'auto' or 'ezfan') for the controller's <B>FAN</B> mode. 
-   * <B><I>NOTE:</B></I> Turning the Fan accessory on in HomeKit will turn off the Thermostat accessory, and turning the Thermostat accessory on in HomeKit will turn off the Fan Accessory. When the Fan is turned on in HomeKit, it will return to the last known speed.
-* Temperature Sensors with feedback from each zone. These also include the <B>FAULT</B> status in the accessory, this is determined by the error codes produced by the controller. 
-   * <B><I>NOTE:</B></I> According to the Advantage Air developers there is only one fault code; which is used for low battery, dead battery and loss of connection to sensor. I could not get any further information about this and have only seen one fault myself.
-* Switches with feedback to open and close each zone for users with Temperature Sensors. These users only need to open and close the zones as the Advantage Air controller will determine the percentage open required to maintain the temperature.
-* Lightbulbs are to be used in place of Switches for users without Temperature Sensors. These users will need to control the percentage open of their zones unlike the users with Temperature Sensors.
+Welcome to the **Homebridge Advantage Air Wiki!**
 
-## MyPlace Extras
-Some users will have MyPlace with additional smart 'extras'; this will include actual lights (simple and dimmable), garage doors, gates, blinds, motion sensors, etc. Currently we have only added support for the following MyPlace extras:
+This Wiki provides information, guides and resources for integrating compatible Advantage Air air conditioning systems and MyPlace lighting into Apple Home.
 
-* Lightbulb.
-* Garage Door / Gate (HomeKit uses the same accessory for both).
+Native v4 is a standalone Homebridge plugin, with automatic accessory discovery and no requirement for Cmd4, shell scripts or the original Config Creator.
 
-# Potential Device Limitations
-What we have discovered from over 8 months of improving performance and reducing Homebridge/cmd4 log warnings: 
+> [!IMPORTANT]
+> **Native v4 Beta 1 is being prepared for release.** The npm package has not yet been published. Please wait for the official announcement before installing and review the testing and backup guidance.
 
-<I>"The air conditioner controller returns successfully incomplete system data when it is in use by the operator and also incomplete system data if any 'Set' operation is in progress. The scripts that send/receive data from the air conditioner controller must not only retry on failures, but also check the validity of the data as the incomplete system data returned presents a successful return code. Even with these features built into the scripts, Cmd4 has implemented a queuing system such that any polling or queries from HomeKit would only send a setValue when no other operation was in progress. This feature in Cmd4 is the WoRM (Write once Read many) queue. While Cmd4 can then manage all traffic to the air conditioner controller, it cannot know if someone is actually interacting with the control tablet. When interacting with the control tablet and Cmd4 is trying to send/receive data simultaneously, errors are unavoidable.  Cmd4 hides these unavoidable errors in debug mode as it retries the transaction and in this way presents a clean console that otherwise would cause panic to the operator."</I> - [John Talbot](https://github.com/ztalbot2000), developer of [homebridge-cmd4](https://github.com/ztalbot2000/homebridge-cmd4).
+## Getting Started
 
-# Beta Testing
-Now that this plugin has a Homebridge UI integration; I am able to publish beta or pre-releases. The good thing about this is that it is easy to roll back to the stable or latest release through the Homebridge UI if there are any issues. Your help in testing these beta releases and providing feedback means there is less chance of a full release breaking something for someone else or that you may be able to influence a feature more in a direction that suits you.
+New to Homebridge Advantage Air? Start here:
 
-If you would like to find out when I release betas for testing, it is good to click the `Watch` button in the top right corner of this repo and select `Custom` and then `Releases`. This will ensure you get an email every time I push a new release (including the beta releases) with new features or improvements!
+- **[Installation & Beta Testing](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/blob/master/docs/beta1-testing.md)** — Installation preparation, compatibility, testing and backup precautions.
+- **[Migrating from v3](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/blob/master/docs/v3-migration.md)** — Moving from the original Cmd4 integration while preserving your existing setup.
+- **[Main Project README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir)** — Supported features, screenshots and a quick installation overview.
+
+## Supported Features
+
+Native v4 Beta 1 includes:
+
+- Air conditioning thermostat with linked fan-speed control
+- Separate ventilation and dry-mode controls
+- Temperature-sensor and sensorless percentage-zone configurations
+- MyZone selection on compatible systems
+- Native air conditioning countdown timer
+- Individual MyPlace relay and dimmer lights
+
+Compatibility across different controllers, firmware versions and physical MyPlace devices is still being confirmed. Please share your experiences to help expand our verified compatibility information.
+
+## Troubleshooting & Support
+
+Having trouble, or looking for advice?
+
+- **[GitHub Discussions](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/discussions)** — Ask questions, exchange ideas and help other users.
+- **[Beta Testing & Feedback](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/discussions)** — Share successful installations, compatibility reports and testing experiences.
+- **[Diagnostics & Logging](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/blob/master/docs/diagnostics.md)** — Understand plugin logs and troubleshoot controller communication.
+- **[GitHub Issues](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/issues)** — Report reproducible bugs and technical problems.
+
+Please remove IP addresses, credentials, pairing codes and other private information before sharing logs or screenshots.
+
+## Legacy v3 Documentation
+
+Still using the original Cmd4-based plugin? We've preserved the historical documentation for you.
+
+- **[Legacy v3 Overview](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/wiki/Legacy-v3-Overview)** — Original supported systems, accessories and limitations.
+- **[Config Creation](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/wiki/Config-Creation)** — Original Cmd4 configuration instructions and Config Creator guide.
+- **[v3-maintenance Branch](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/tree/v3-maintenance)** — Preserved v3 source code and history.
+
+Native v4 and legacy v3 are separate packages. Installing native v4 does not automatically migrate existing Apple Home accessories, rooms or automations.
+
+---
+
+*Homebridge Advantage Air is an independent community project and is not affiliated with or endorsed by Advantage Air. It is developed and maintained in spare time, with community contributions and feedback always appreciated.*
