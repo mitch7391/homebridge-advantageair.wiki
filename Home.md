@@ -16,13 +16,14 @@ This Wiki provides information, guides and resources for integrating compatible 
 Native v4 is a standalone Homebridge plugin, with automatic accessory discovery and no requirement for Cmd4, shell scripts or the original Config Creator.
 
 > [!IMPORTANT]
-> **Native v4 Beta 1 is being prepared for release.** The npm package has not yet been published. Please wait for the official announcement before installing and review the testing and backup guidance.
+> **Native v4 is available on npm as a beta.** It is a separate plugin from the legacy v3 Cmd4 integration. Please review the testing and backup guidance before installing.
 
 ## Getting Started
 
 New to Homebridge Advantage Air? Start here:
 
 - **[Installation & Beta Testing](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/blob/master/docs/beta1-testing.md)** — Installation preparation, compatibility, testing and backup precautions.
+- **[Native v4 Configuration Guide](https://github.com/mitch7391/homebridge-advantageair/wiki/Native-v4-Configuration-Guide)**
 - **[Migrating from v3](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/blob/master/docs/v3-migration.md)** — Moving from the original Cmd4 integration while preserving your existing setup.
 - **[Main Project README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir)** — Supported features, screenshots and a quick installation overview.
 
