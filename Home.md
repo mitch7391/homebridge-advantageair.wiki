@@ -22,10 +22,10 @@ Native v4 is a standalone Homebridge plugin, with automatic accessory discovery 
 
 New to Homebridge Advantage Air? Start here:
 
-- **[Installation & Beta Testing](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/blob/master/docs/beta1-testing.md)** — Installation preparation, compatibility, testing and backup precautions.
+- **[Installation & Beta Testing](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/blob/master/docs/beta1-testing.md)** - Installation preparation, compatibility, testing and backup precautions.
 - **[Native v4 Configuration Guide](https://github.com/mitch7391/homebridge-advantageair/wiki/Native-v4-Configuration-Guide)**
-- **[Migrating from v3](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/blob/master/docs/v3-migration.md)** — Moving from the original Cmd4 integration while preserving your existing setup.
-- **[Main Project README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir)** — Supported features, screenshots and a quick installation overview.
+- **[Migrating from v3](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/blob/master/docs/v3-migration.md)** - Moving from the original Cmd4 integration while preserving your existing setup.
+- **[Main Project README](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir)** - Supported features, screenshots and a quick installation overview.
 
 ## Supported Features
 
@@ -44,10 +44,10 @@ Compatibility across different controllers, firmware versions and physical MyPla
 
 Having trouble, or looking for advice?
 
-- **[GitHub Discussions](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/discussions)** — Ask questions, exchange ideas and help other users.
-- **[Beta Testing & Feedback](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/discussions)** — Share successful installations, compatibility reports and testing experiences.
-- **[Diagnostics & Logging](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/blob/master/docs/diagnostics.md)** — Understand plugin logs and troubleshoot controller communication.
-- **[GitHub Issues](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/issues)** — Report reproducible bugs and technical problems.
+- **[GitHub Discussions](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/discussions)** - Ask questions, exchange ideas and help other users.
+- **[Beta Testing & Feedback](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/discussions)** - Share successful installations, compatibility reports and testing experiences.
+- **[Diagnostics & Logging](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/blob/master/docs/diagnostics.md)** - Understand plugin logs and troubleshoot controller communication.
+- **[GitHub Issues](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/issues)** - Report reproducible bugs and technical problems.
 
 Please remove IP addresses, credentials, pairing codes and other private information before sharing logs or screenshots.
 
@@ -55,9 +55,9 @@ Please remove IP addresses, credentials, pairing codes and other private informa
 
 Still using the original Cmd4-based plugin? We've preserved the historical documentation for you.
 
-- **[Legacy v3 Overview](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/wiki/Legacy-v3-Overview)** — Original supported systems, accessories and limitations.
-- **[Config Creation](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/wiki/Config-Creation)** — Original Cmd4 configuration instructions and Config Creator guide.
-- **[v3-maintenance Branch](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/tree/v3-maintenance)** — Preserved v3 source code and history.
+- **[Legacy v3 Overview](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/wiki/Legacy-v3-Overview)** - Original supported systems, accessories and limitations.
+- **[Config Creation](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/wiki/Config-Creation)** - Original Cmd4 configuration instructions and Config Creator guide.
+- **[v3-maintenance Branch](https://github.com/mitch7391/homebridge-cmd4-AdvantageAir/tree/v3-maintenance)** - Preserved v3 source code and history.
 
 Native v4 and legacy v3 are separate packages. Installing native v4 does not automatically migrate existing Apple Home accessories, rooms or automations.
 
